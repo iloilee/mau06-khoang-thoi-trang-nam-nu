@@ -1,0 +1,6 @@
+{
+  "name": "KHOẢNG — Thời trang Nam, Nữ & Unisex",
+  "description": "Cửa hàng thời trang tối giản đương đại dành cho nam, nữ và phom dáng unisex với chất liệu cao cấp và thiết kế kiến trúc.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
