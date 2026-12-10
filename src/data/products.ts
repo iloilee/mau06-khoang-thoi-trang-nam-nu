@@ -1,7 +1,18 @@
 import type { Product } from '../types/store';
 
-export const HERO_CAMPAIGN_IMAGE =
-  '/src/assets/images/hero_unisex_campaign_1796906978748.jpg';
+const BASE_URL =
+  (typeof import.meta !== 'undefined' &&
+    (import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL) ||
+  '/';
+
+function assetUrl(relativePath: string): string {
+  const normalizedBase = BASE_URL.endsWith('/') ? BASE_URL : `${BASE_URL}/`;
+  return `${normalizedBase}${relativePath.replace(/^\/+/, '')}`;
+}
+
+export const HERO_CAMPAIGN_IMAGE = assetUrl(
+  'src/assets/images/hero_unisex_campaign_1796906978748.jpg'
+);
 
 export const PRODUCTS: Product[] = [
   {
@@ -13,7 +24,7 @@ export const PRODUCTS: Product[] = [
     category: 'ao-khoac',
     categoryLabel: 'Áo khoác',
     price: 1850000,
-    image: '/src/assets/images/product_unisex_blazer_1796906985920.jpg',
+    image: assetUrl('src/assets/images/product_unisex_blazer_1796906985920.jpg'),
     imageAlt: 'Người mẫu mặc áo blazer phom rộng màu than chì chất liệu wool-blend trong studio',
     tag: 'Thiết kế biểu tượng',
     summary: 'Phom vai kiến trúc hai hàng khuy, rũ nhẹ và giữ dáng chuẩn cho cả nam và nữ.',
@@ -40,7 +51,7 @@ export const PRODUCTS: Product[] = [
     category: 'ao-khoac',
     categoryLabel: 'Áo khoác',
     price: 1290000,
-    image: '/src/assets/images/product_mens_overshirt_1796906978110.jpg',
+    image: assetUrl('src/assets/images/product_mens_overshirt_1796906978110.jpg'),
     imageAlt: 'Người mẫu nam mặc áo khoác sơ mi vải twill Nhật màu be đá phối quần tối màu',
     tag: 'Mới về',
     summary: 'Chất vải cotton twill 340gsm đứng phom, dễ dàng mặc ngoài áo thun hoặc sơ mi.',
@@ -67,7 +78,7 @@ export const PRODUCTS: Product[] = [
     category: 'ao-khoac',
     categoryLabel: 'Áo khoác',
     price: 1650000,
-    image: '/src/assets/images/product_womens_trench_1796906979561.jpg',
+    image: assetUrl('src/assets/images/product_womens_trench_1796906979561.jpg'),
     imageAlt: 'Người mẫu nữ mặc áo khoác trench dáng lửng màu xanh xô thơm phối quần ống suông kem',
     tag: 'Phiên bản giới hạn',
     summary: 'Tỷ lệ dáng lửng hiện đại tôn chiều cao, xử lý trượt nước nhẹ cho thời tiết chuyển mùa.',
@@ -93,7 +104,7 @@ export const PRODUCTS: Product[] = [
     category: 'ao-len-so-mi',
     categoryLabel: 'Áo len & Sơ mi',
     price: 980000,
-    image: '/src/assets/images/product_mens_knit_1796906980095.jpg',
+    image: assetUrl('src/assets/images/product_mens_knit_1796906980095.jpg'),
     imageAlt: 'Người mẫu nam mặc áo len dệt gân xanh đá phiến vai rũ phối quần tây xếp ly màu kem',
     summary: 'Sợi cotton chải kỹ dệt gân nổi thoáng khí, mềm mại trên da và không gây bí nóng.',
     description:
@@ -119,7 +130,7 @@ export const PRODUCTS: Product[] = [
     category: 'ao-len-so-mi',
     categoryLabel: 'Áo len & Sơ mi',
     price: 1520000,
-    image: '/src/assets/images/product_womens_set_1796906980895.jpg',
+    image: assetUrl('src/assets/images/product_womens_set_1796906980895.jpg'),
     imageAlt: 'Người mẫu nữ mặc áo sơ mi linen màu yến mạch sơ vin cùng quần tây xếp ly xám than',
     summary: 'Độ rũ tự nhiên của linen pha lụa kết hợp quần tây hai ly cạp cao thanh lịch.',
     description:
